@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2v2 Arena Strats</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Screen 1: Opponent Selector -->
+  <div id="selector-screen" class="screen active">
+    <h1 class="selector-title">Double Rogue 2v2</h1>
+    <p id="hint" class="selector-hint">Pick 2 classes</p>
+    <div class="class-grid" id="class-grid"></div>
+  </div>
+
+  <!-- Screen 2: Strategy Display -->
+  <div id="strategy-screen" class="screen">
+    <button class="back-btn" id="back-btn">← Back</button>
+    <div id="strategy-content"></div>
+  </div>
+
+  <script src="strategies.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0f0f1a;
+  color: #e0e0e0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.screen {
+  display: none;
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* ── Screen 1: Selector ── */
+
+.selector-title {
+  text-align: center;
+  font-size: 2.2rem;
+  color: #f0c040;
+  margin-bottom: 8px;
+}
+
+.selector-hint {
+  text-align: center;
+  font-size: 1.3rem;
+  color: #888;
+  margin-bottom: 24px;
+  min-height: 1.4em;
+}
+
+.class-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.class-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 8px;
+  background: #1a1a2e;
+  border: 2px solid #2a2a40;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.class-btn:hover {
+  border-color: #444;
+}
+
+.class-btn:active {
+  transform: scale(0.96);
+}
+
+.class-btn.selected {
+  border-color: #f0c040;
+  box-shadow: 0 0 12px rgba(240, 192, 64, 0.35);
+}
+
+.class-btn img {
+  width: 80px;
+  height: 80px;
+  border-radius: 6px;
+}
+
+.class-btn span {
+  font-size: 1rem;
+  color: #ccc;
+  text-transform: capitalize;
+}
+
+/* ── Screen 2: Strategy ── */
+
+.back-btn {
+  background: none;
+  border: 1px solid #444;
+  color: #aaa;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-bottom: 16px;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.back-btn:hover {
+  border-color: #f0c040;
+  color: #f0c040;
+}
+
+/* Kill / CC side-by-side targets */
+.targets-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.target-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.target-card img {
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+}
+
+.target-kill {
+  background: rgba(200, 40, 40, 0.25);
+  border: 1px solid rgba(200, 40, 40, 0.5);
+  color: #ff6b6b;
+}
+
+.target-kill .target-label {
+  color: #ff4444;
+  font-weight: 700;
+}
+
+.target-cc {
+  background: rgba(40, 100, 200, 0.2);
+  border: 1px solid rgba(40, 100, 200, 0.4);
+  color: #6ba3ff;
+}
+
+.target-cc .target-label {
+  color: #4488ff;
+  font-weight: 700;
+}
+
+/* General note */
+.general-note {
+  background: #1a1a2e;
+  border: 1px solid #2a2a40;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 14px 0;
+  font-size: 1.05rem;
+  color: #bbb;
+  line-height: 1.5;
+}
+
+/* Default strategy indicator */
+.default-indicator {
+  text-align: center;
+  padding: 6px 12px;
+  margin-bottom: 14px;
+  background: rgba(200, 160, 40, 0.15);
+  border: 1px solid rgba(200, 160, 40, 0.35);
+  border-radius: 6px;
+  color: #e0b030;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Rogue columns */
+.opener-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.opener-col {
+  background: #1a1a2e;
+  border: 1px solid #2a2a40;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.opener-col h3 {
+  font-size: 1.2rem;
+  color: #f0c040;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.opener-col ol {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+}
+
+.opener-col li {
+  counter-increment: step;
+  padding: 6px 0;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  border-bottom: 1px solid #222238;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.opener-col li:last-child {
+  border-bottom: none;
+}
+
+.opener-col li::before {
+  content: counter(step) ".";
+  color: #f0c040;
+  font-weight: 600;
+  flex-shrink: 0;
+  min-width: 18px;
+}
+
+.opener-col li .step-content {
+  display: inline;
+}
+
+/* Inline icons in steps */
+.icon-skill {
+  width: 28px;
+  height: 28px;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin: 0 1px;
+}
+
+.icon-class {
+  width: 32px;
+  height: 32px;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin: 0 1px;
+}
+
+/* Skill token: icon + text label */
+.skill-token {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
+}
+
+.skill-token .skill-label {
+  font-size: 0.85em;
+  color: #ddd;
+}
+
+/* Conditional scenario cards */
+.scenario-card {
+  border: 1px solid #2a2a40;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 16px;
+  background: #13132a;
+}
+
+.scenario-label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f0c040;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 520px) {
+  .class-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 280px;
+  }
+
+  .opener-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .targets-row {
+    flex-direction: column;
+  }
+
+  .target-card {
+    font-size: 1.2rem;
+  }
+}
